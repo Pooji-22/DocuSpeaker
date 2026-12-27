@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VaaniScan — Voice Document Assistant</title>
+  <title>DocuSpeaker — Voice Document Assistant</title>
   <link rel="stylesheet" href="/static/style.css" />
 </head>
 <body>
@@ -30,7 +30,7 @@
       <button class="lang-btn" data-lang="en">English</button>
     </div>
 
-    <div class="viewport" id="viewport">
+    <label for="imageInput" class="viewport" id="viewport">
       <div class="corner tl"></div>
       <div class="corner tr"></div>
       <div class="corner bl"></div>
@@ -48,10 +48,9 @@
       </div>
 
       <img id="preview" alt="Document preview" />
-    </div>
+    </label>
 
-    <input type="file" id="imageInput" accept="image/*" hidden />
-
+    <input type="file" id="imageInput" accept="image/*" style="position:absolute; opacity:0; width:1px; height:1px; pointer-events:none;" />
 
     <div class="voice-card">
       <div class="status-group">
@@ -76,12 +75,12 @@
         </svg>
       </button>
 
-      <button id="cameraBtn" class="dock-btn btn-primary" aria-label="Capture Photo">
+      <label for="imageInput" id="cameraBtn" class="dock-btn btn-primary" aria-label="Capture Photo">
         <svg width="32" height="32" fill="none" stroke="white" stroke-width="2.2" viewBox="0 0 24 24">
           <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
           <circle cx="12" cy="13" r="4"/>
         </svg>
-      </button>
+      </label>
 
       <button id="micBtn" class="dock-btn btn-secondary" disabled aria-label="Ask by Voice">
         <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
