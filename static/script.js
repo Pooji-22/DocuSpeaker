@@ -43,13 +43,6 @@ document.querySelectorAll(".lang-btn").forEach(btn => {
   });
 });
 
-cameraBtn.addEventListener("click", () => {
-  if (!isRecording) imageInput.click();
-});
-
-viewport.addEventListener("click", () => {
-  if (!isRecording) imageInput.click();
-});
 
 imageInput.addEventListener("change", () => {
   if (imageInput.files && imageInput.files.length > 0) {
