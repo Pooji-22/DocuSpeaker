@@ -11,6 +11,7 @@ from PIL import Image
 load_dotenv()
 
 app = Flask(__name__)
+app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024
 client = genai.Client()
 
 LANGUAGE_CONFIG = {
