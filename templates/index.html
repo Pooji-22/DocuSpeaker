@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VaaniScan — Voice Document Assistant</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <main class="app-container">
+    <div class="top-bar">
+      <div class="brand">
+        <div class="logo-badge">
+          <svg width="20" height="20" fill="none" stroke="white" stroke-width="2.3" viewBox="0 0 24 24">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/>
+          </svg>
+        </div>
+        <span class="brand-title">DocuSpeaker</span>
+      </div>
+      <span class="live-pill">Voice AI</span>
+    </div>
+
+    <div class="lang-bar">
+      <button class="lang-btn active" data-lang="te">తెలుగు</button>
+      <button class="lang-btn" data-lang="hi">हिन्दी</button>
+      <button class="lang-btn" data-lang="ta">தமிழ்</button>
+      <button class="lang-btn" data-lang="kn">ಕನ್ನಡ</button>
+      <button class="lang-btn" data-lang="en">English</button>
+    </div>
+
+    <div class="viewport" id="viewport">
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+      <div class="scan-beam"></div>
+
+      <div class="upload-prompt" id="placeholder">
+        <div class="upload-ring">
+          <svg width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+        </div>
+        <span style="font-size: 13px; color: var(--text-dim); font-weight: 500;">Tap camera to scan</span>
+      </div>
+
+      <img id="preview" alt="Document preview" />
+    </div>
+
+    <input type="file" id="imageInput" accept="image/*" capture="environment" hidden />
+
+    <div class="voice-card">
+      <div class="status-group">
+        <span class="pulse-dot ready" id="statusDot"></span>
+        <span id="statusText">Ready</span>
+      </div>
+      <div class="waveform" id="waveform">
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+      </div>
+    </div>
+
+    <div class="dock">
+      <button id="replayBtn" class="dock-btn btn-secondary" disabled aria-label="Replay Audio">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        </svg>
+      </button>
+
+      <button id="cameraBtn" class="dock-btn btn-primary" aria-label="Capture Photo">
+        <svg width="32" height="32" fill="none" stroke="white" stroke-width="2.2" viewBox="0 0 24 24">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+          <circle cx="12" cy="13" r="4"/>
+        </svg>
+      </button>
+
+      <button id="micBtn" class="dock-btn btn-secondary" disabled aria-label="Ask by Voice">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/>
+        </svg>
+      </button>
+    </div>
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
